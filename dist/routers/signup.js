@@ -1,0 +1,7 @@
+import express from "express";
+import { createUser } from "../controllers/signup.js";
+const router = express.Router();
+router.route("/")
+    .post(createUser);
+export default router;
+//# sourceMappingURL=signup.js.map

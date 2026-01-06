@@ -1,0 +1,1 @@
+{"version":3,"file":"clients.js","sourceRoot":"","sources":["../../src/routers/clients.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,MAAM,EAAE,MAAM,SAAS,CAAC;AACjC,OAAO,EAAE,UAAU,EAAE,MAAM,2BAA2B,CAAC;AAEvD,MAAM,MAAM,GAAG,MAAM,EAAE,CAAC;AAExB,MAAM,CAAC,KAAK,CAAC,GAAG,CAAC;KACZ,GAAG,CAAC,UAAU,CAAC,CAAC;AAErB,eAAe,MAAM,CAAC"}

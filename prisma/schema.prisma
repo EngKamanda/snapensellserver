@@ -1,0 +1,123 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role
+  specialty String?
+  whatsapp  String?
+  instagram String?
+  facebook  String?
+  tiktok    String?
+  linkedIn  String?
+  bio       String?      
+  avatarUrl String?       
+  avatarId  String?       
+  coverUrl String?       
+  coverId  String?       
+  phone     String?    
+  isVerified   Boolean   @default(false)   
+  refreshToken     String?       
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  photographerProjects Project[] @relation("PhotographerProjects")
+  clientProjects       Project[] @relation("ClientProjects")
+  photos               Photo[]
+  photographerPayments Payment[] @relation("PhotographerPayments")
+  clientPayments       Payment[] @relation("ClientPayments")
+}
+
+
+model Project {
+  id              String           @id @default(uuid())
+  status          ProjectStatus    @default(PENDING)
+  price           Float            @default(0.0)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+ 
+  photographer    User             @relation("PhotographerProjects", fields: [photographerId], references: [id])
+  photographerId  String
+
+  client          User?            @relation("ClientProjects", fields: [clientId], references: [id])
+  clientId        String?
+
+  photos          Photo[]
+  payments        Payment[]
+}
+
+
+model Photo {
+  id             String      @id @default(uuid())
+  title          String?
+  cloudId        String  
+  secureUrl      String  
+  type           String      @default("portfolio")
+  isPaid         Boolean     @default(false)
+  createdAt      DateTime    @default(now())
+
+  project        Project?     @relation(fields: [projectId], references: [id])
+  projectId      String?
+
+  uploadedBy     User        @relation(fields: [uploadedById], references: [id])
+  uploadedById   String
+}
+
+
+model Payment {
+  id            String          @id @default(uuid())
+  amount        Float
+  currency      String          @default("SLL")
+  status        PaymentStatus   @default(PENDING)
+  method        String?      
+  transactionId String?      
+  createdAt     DateTime        @default(now())
+  paid          Boolean         @default(false)
+
+  photographer    User             @relation("PhotographerPayments", fields: [photographerId], references: [id])
+  photographerId  String
+
+  project       Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId     String
+
+  payer         User     @relation("ClientPayments" ,fields: [payerId], references: [id])
+  payerId       String
+}
+
+
+
+enum Role {
+  PHOTOGRAPHER
+  CLIENT
+  ADMIN
+}
+
+enum ProjectStatus {
+  PENDING
+  SENT
+  PAID
+  COMPLETED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
